@@ -34,9 +34,9 @@ set_target_properties(yurba-embed-c PROPERTIES
 
 set(YurbaEmbed_RUNTIME_DIR ${_ye_root}/bin/${_ye_cpu} CACHE INTERNAL "yurba-embed.dll and the DLLs that go with it")
 
-# yurba-embed.dll, the DLL CRT, and libEGL.dll and libGLESv2.dll for WebGL (x64), next to the target's exe
+# yurba-embed.dll and its snapshot, the DLL CRT, and libEGL.dll and libGLESv2.dll for WebGL (x64), next to the target's exe
 function(yurba_embed_copy_runtime target)
-    file(GLOB _dlls ${YurbaEmbed_RUNTIME_DIR}/*.dll)
+    file(GLOB _dlls ${YurbaEmbed_RUNTIME_DIR}/*.dll ${YurbaEmbed_RUNTIME_DIR}/*.snapshot.bin)
     foreach(_dll ${_dlls})
         add_custom_command(TARGET ${target} POST_BUILD
             COMMAND ${CMAKE_COMMAND} -E copy_if_different ${_dll} $<TARGET_FILE_DIR:${target}>)

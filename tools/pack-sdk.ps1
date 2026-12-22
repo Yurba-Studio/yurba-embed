@@ -25,7 +25,7 @@ function Put([string]$from, [string]$toDir) {
     Copy-Item -LiteralPath $from -Destination (Join-Path $stage $toDir) -Force
 }
 
-foreach ($h in 'yurba/embed/client.h', 'yurba/embed/c.h', 'yurba/embed/json.h') { Put (Join-Path $root "include\$h") 'include' }
+foreach ($h in 'yurba/embed/client.h', 'yurba/embed/c.h', 'yurba/embed/json.h') { Put (Join-Path $root "include\$h") (Split-Path "include\$h") }
 
 foreach ($preset in $Presets) {
     $cpu = if ($preset -like 'x86*') { 'x86' } else { 'x64' }
@@ -34,6 +34,7 @@ foreach ($preset in $Presets) {
     Put (Join-Path $build 'yurba-embed-client.lib') "lib\$cpu"
     Put (Join-Path $build 'yurba-embed-dll.lib') "lib\$cpu"
     Put (Join-Path $dist 'yurba-embed.dll') "bin\$cpu"
+    Put (Join-Path $dist 'yurba-embed.snapshot.bin') "bin\$cpu"
     # the DLL CRT the build put next to the DLL (Visual Studio's redist files, free to ship)
     Get-ChildItem $dist -Filter *.dll | Where-Object Name -match '^(vcruntime|msvcp)140' | ForEach-Object { Put $_.FullName "bin\$cpu" }
     if ($cpu -eq 'x64') {

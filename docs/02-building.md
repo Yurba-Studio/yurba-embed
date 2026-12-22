@@ -67,7 +67,7 @@ and `yurba-embed.dll`.
 | Output | Where |
 | --- | --- |
 | `yurba-embed.lib`, `yurba-embed-client.lib` (debug information inside, `/Z7`), `yurba-embed-dll.lib` (the DLL's import library), `YurbaEmbedConfig.cmake` | `build\<preset>` |
-| `yurba-embed.dll` and the CRT DLLs | `dist\<preset>` |
+| `yurba-embed.dll`, its [snapshot file](https://github.com/Yurba-Studio/yurba-html-js/blob/main/docs/02-building.md#the-snapshot-file) `yurba-embed.snapshot.bin` and the CRT DLLs | `dist\<preset>` |
 | the [samples](06-samples.md) `yurba-embed-d3d11`, `-d3d12`, `-vulkan`, `-d3d11-client` (x64 only) | `dist\<preset>` |
 | the [tests](05-testing.md) `embed_test`, `embed_c_test` (x64 only), `embed_client_test` | `dist\<preset>` |
 
@@ -84,7 +84,7 @@ the programs it starts.
 | --- | --- |
 | `include` | `yurba/embed/client.h`, `yurba/embed/c.h`, `yurba/embed/json.h` |
 | `lib\<cpu>` | `yurba-embed-client.lib`, `yurba-embed-dll.lib` |
-| `bin\<cpu>` | `yurba-embed.dll`, the CRT DLLs (`vcruntime140*.dll`, `msvcp140*.dll`); `libEGL.dll` and `libGLESv2.dll` from `deps\angle` (x64) |
+| `bin\<cpu>` | `yurba-embed.dll`, `yurba-embed.snapshot.bin`, the CRT DLLs (`vcruntime140*.dll`, `msvcp140*.dll`); `libEGL.dll` and `libGLESv2.dll` from `deps\angle` (x64) |
 | `cmake` | `YurbaEmbedConfig.cmake` from `sdk/cmake`: imported `yurba-embed-client` and `yurba-embed-c`, `yurba_embed_copy_runtime(<target>)` |
 | `samples` | the Direct3D 11 sample over the DLL and its page, with `sdk/samples/CMakeLists.txt` |
 
@@ -106,7 +106,7 @@ From the SDK:
 set(CMAKE_MSVC_RUNTIME_LIBRARY MultiThreadedDLL)
 find_package(YurbaEmbed CONFIG REQUIRED PATHS path/to/sdk NO_DEFAULT_PATH)
 target_link_libraries(game PRIVATE yurba-embed-client)   # C: yurba-embed-c
-yurba_embed_copy_runtime(game)                           # the DLLs of bin\<cpu> next to the exe
+yurba_embed_copy_runtime(game)                           # the files of bin\<cpu> next to the exe
 ```
 
 Without CMake, `yurba-embed` needs every library under it: `yurba-html-devtools.lib` (unless built with
@@ -120,6 +120,7 @@ YurbaHTML-Net's `yurba/html/net/curl.h`, so a program that uses it also needs th
 Ship next to the program:
 
 - `yurba-embed.dll`, for the C API or `yurba-embed-client`;
+- `yurba-embed.snapshot.bin`, in the folder of the DLL: the first start is faster and takes less memory with it;
 - the CRT DLLs from `dist\<preset>` (or the SDK's `bin\<cpu>`);
 - `libEGL.dll` and `libGLESv2.dll` from `deps\angle`, for WebGL.
 

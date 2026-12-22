@@ -96,6 +96,7 @@ set_target_properties(yurba-embed-dll PROPERTIES OUTPUT_NAME yurba-embed ARCHIVE
 target_compile_definitions(yurba-embed-dll PRIVATE YURBA_EMBED_BUILD_DLL WIN32 _CRT_SECURE_NO_WARNINGS NOMINMAX)
 target_link_libraries(yurba-embed-dll PRIVATE ${YURBA_EMBED_LIBS} d3d11 dxgi)
 yurba_standard(yurba-embed-dll 23)
+yurba_add_snapshot(yurba-embed-dll)
 
 # The same C++ interface over that DLL (yurba/embed/client.h): a program links this instead of
 # yurba-embed and keeps the engine in the DLL. Never both: json.cpp is in each of them.

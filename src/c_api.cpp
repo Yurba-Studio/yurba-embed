@@ -2,6 +2,7 @@
 #include <yurba/embed/embed.h>
 #include <yurba/embed/curl.h>
 #include <yurba/html/codec.h>
+#include <yurba/html/js/engine.h>
 #include <windows.h>
 #include <d3d11.h>
 #include <dxgi.h>
@@ -806,3 +807,9 @@ extern "C"
 		return v->view->render(static_cast<ID3D11Texture2D*>(d3d11_texture)) ? 1 : 0;
 	}
 } // extern "C"
+
+// for yurba-snapshot, which makes the file next to this DLL (YurbaHTML-JS/cmake/YurbaSnapshot.cmake)
+extern "C" __declspec(dllexport) int yurba_write_snapshot(const wchar_t* file)
+{
+	return file && yurba::html::js::write_snapshot(file) ? 1 : 0;
+}

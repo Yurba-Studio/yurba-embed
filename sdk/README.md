@@ -20,7 +20,7 @@ view->load("https://ui.game/menu.html");
 | --- | --- |
 | `include` | `yurba/embed/client.h` (C++), `yurba/embed/c.h` (C), `yurba/embed/json.h` |
 | `lib\<cpu>` | `yurba-embed-client.lib` (C++ over the DLL), `yurba-embed-dll.lib` (the DLL's import library) |
-| `bin\<cpu>` | `yurba-embed.dll`; the CRT DLLs (`vcruntime140*.dll`, `msvcp140*.dll`); `libEGL.dll` and `libGLESv2.dll` for WebGL (x64) |
+| `bin\<cpu>` | `yurba-embed.dll` and `yurba-embed.snapshot.bin` (keep them together: a faster first start); the CRT DLLs (`vcruntime140*.dll`, `msvcp140*.dll`); `libEGL.dll` and `libGLESv2.dll` for WebGL (x64) |
 | `cmake` | `YurbaEmbedConfig.cmake` for `find_package` |
 | `samples` | the Direct3D 11 sample and its page |
 
