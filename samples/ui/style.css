@@ -1,0 +1,14 @@
+/* --check expects this background: keep in step with sample::kPageR/G/B */
+html, body { margin: 0; height: 100%; background: rgb(43, 108, 176); color: #fff;
+             font: 20px "Segoe UI", sans-serif; user-select: none; }
+
+.box { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); text-align: center; }
+
+/* keeps every frame redrawing */
+.spin { width: 64px; height: 64px; margin: 0 auto 24px; border: 6px solid rgba(255, 255, 255, .3);
+        border-top-color: #fff; border-radius: 50%; animation: spin 1s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+button { font: inherit; padding: 8px 20px; border: 0; border-radius: 8px; background: #fff; color: #2b6cb0;
+         cursor: pointer; }
+button:hover { background: #ffd54a; }
