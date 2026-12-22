@@ -371,9 +371,14 @@ namespace yurba
 		{
 			if(!g_initialized) return;
 
-			if(g_storage) html::js::web_storage::flush();
+			if(g_storage)
+			{
+				html::js::web_storage::flush();
+				html::js::idb_store::flush();
+			}
 
 			html::net::shutdown();
+			html::js::engine::finish_prepared_runtime();
 
 			if(yurba::display::draw::device::hosted()) set_device(nullptr);
 
