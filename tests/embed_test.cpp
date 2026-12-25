@@ -546,6 +546,10 @@ namespace
 			if(n.id == field_id && n.value == "Bob" && (n.states & embed::a11y_focused)) updated = true;
 
 		check("a11y: the tree shows the new value and the focus", updated);
+
+		// the caret's blinking writes into the document next to its focused element
+		pump(*v, [] { return false; }, 1500);
+		check("a11y: the field keeps the focus while its caret blinks", v->accessibility_focus() == field_id);
 	}
 
 	void accessibility_text()

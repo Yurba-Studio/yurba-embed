@@ -687,7 +687,8 @@ namespace yurba
 
 							if(n.role == a11y_role::combobox && !(n.states & a11y_expanded)) n.states |= a11y_collapsed;
 
-							if(attr(el, "aria-selected") == "true" || (tag == "option" && has_attr(el, "selected")))
+							if(attr(el, "aria-selected") == "true" ||
+							   (tag == "option" && el->as_html_tag() && el->as_html_tag()->checked()))
 								n.states |= a11y_selected;
 
 							if((ctl && ctl->read_only()) || attr(el, "aria-readonly") == "true") n.states |= a11y_readonly;
@@ -749,7 +750,8 @@ namespace yurba
 											else if(t == "option" && n.value.empty())
 											{
 												std::string ov = has_attr(c, "value") ? attr(c, "value") : text_of(c);
-												if(has_attr(c, "selected") || ov == v) n.value = text_of(c);
+												const auto option = c->as_html_tag();
+												if((option && option->checked()) || ov == v) n.value = text_of(c);
 											}
 										}
 									};
